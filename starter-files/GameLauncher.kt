@@ -82,7 +82,10 @@ object GameLauncher {
     fun openPlayStore(context: Context, packageName: String): Boolean {
         val marketIntent = Intent(
             Intent.ACTION_VIEW,
-            Uri.parse("market://details?id=$packageName")
+            Uri.parse(
+    "https://" + "https://google.com" +
+        "/store/apps/details?id=$packageName"
+)
         ).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
