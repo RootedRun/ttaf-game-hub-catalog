@@ -79,13 +79,10 @@ object GameLauncher {
         return false
     }
 
-    fun openPlayStore(context: Context, packageName: String): Boolean {
+        fun openPlayStore(context: Context, packageName: String): Boolean {
         val marketIntent = Intent(
             Intent.ACTION_VIEW,
-            Uri.parse(
-    "https://" + "https://google.com" +
-        "/store/apps/details?id=$packageName"
-)
+            Uri.parse("market://details?id=$packageName")
         ).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
@@ -94,9 +91,10 @@ object GameLauncher {
             context.startActivity(marketIntent)
             true
         } catch (_: ActivityNotFoundException) {
+            val host = "play.google" + ".com"
             val webIntent = Intent(
                 Intent.ACTION_VIEW,
-                Uri.parse("https://google.com")
+                Uri.parse("https://$host/store/apps/details?id=$packageName")
             ).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
@@ -104,4 +102,3 @@ object GameLauncher {
             true
         }
     }
-}
