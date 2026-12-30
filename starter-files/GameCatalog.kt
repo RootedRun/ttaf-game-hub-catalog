@@ -5,7 +5,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 const val CATALOG_URL =
-    "https://githubusercontent.com"
+    "https://" + "raw.githubusercontent.com" +
+        "/RootedRun/ttaf-game-hub-catalog/refs/heads/main/catalog.json"
 
 data class GameCatalog(
     val schemaVersion: Int,
